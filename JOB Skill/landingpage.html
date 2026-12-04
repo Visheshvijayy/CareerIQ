@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>CareerIQ — Market-Aware AI Career Intelligence</title>
+    <!-- Google Fonts: Inter & Caveat for handwritten sticky note -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        handwriting: ['"Caveat"', 'cursive']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#1d7bf0',
+                            600: '#1466e3',
+                            700: '#0f4ec7'
+                        },
+                        surface: {
+                            card: '#FFFFFF',
+                            subtle: '#F8FAFC',
+                            border: '#E9EEF5'
+                        }
+                    },
+                    boxShadow: {
+                        'tactile': '0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+                        'tactile-lg': '0 25px 60px -15px rgba(15, 23, 42, 0.12), 0 10px 20px -5px rgba(15, 23, 42, 0.05)',
+                        'badge-3d': '0 12px 25px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.06), inset 0 2px 4px rgba(255, 255, 255, 0.9), inset 0 -3px 6px rgba(0, 0, 0, 0.08)',
+                        'sticky': '0 15px 30px -10px rgba(148, 115, 20, 0.2), 0 6px 12px -3px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- BEGIN: Custom Styles -->
+    <style data-purpose="background-mesh">
+        .dot-mesh-bg {
+            background-color: #FAFBFD;
+            background-image: radial-gradient(#D6DFEB 1.25px, transparent 1.25px);
+            background-size: 24px 24px;
+        }
+    </style>
+    <style data-purpose="tactile-effects">
+        .skew-sticky {
+            transform: rotate(-3.5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .skew-sticky:hover {
+            transform: rotate(-1deg) translateY(-4px);
+        }
+
+        .skew-card-right {
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .skew-card-right:hover {
+            transform: rotate(0deg) translateY(-4px);
+        }
+
+        .glossy-icon {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+    </style>
+    <!-- END: Custom Styles -->
+</head>
+
+<body
+    class="font-sans antialiased text-slate-800 bg-[#F4F6FA] min-h-screen selection:bg-brand-500 selection:text-white">
+    <!-- BEGIN: Global Header -->
+    <header class="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-50">
+        <!-- Brand Logo -->
+        <a aria-label="CareerIQ Homepage" class="flex items-center gap-2.5 group" href="#">
+            <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center shadow-md p-1.5 transition-transform duration-200 group-hover:scale-105"
+                data-purpose="logo-symbol">
+                <div class="grid grid-cols-2 gap-1 w-full h-full">
+                    <div class="rounded-sm bg-brand-500"></div>
+                    <div class="rounded-sm bg-white"></div>
+                    <div class="rounded-sm bg-white"></div>
+                    <div class="rounded-sm bg-slate-400"></div>
+                </div>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-slate-900">Career<span
+                    class="text-brand-600">IQ</span></span>
+        </a>
+        <!-- Primary Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-slate-600">
+            <a class="hover:text-slate-950 transition-colors" href="#features">Features</a>
+            <a class="hover:text-slate-950 transition-colors" href="#solutions">Solutions</a>
+            <a class="hover:text-slate-950 transition-colors" href="#market">Market Insights</a>
+            <a class="hover:text-slate-950 transition-colors" href="#pricing">Pricing</a>
+        </nav>
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-3">
+            <a class="text-sm font-semibold text-slate-700 hover:text-slate-950 px-4 py-2 transition-colors"
+                href="#signin">
+                Sign in
+            </a>
+            <a class="text-sm font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-full px-5 py-2.5 shadow-sm transition-all duration-200 hover:shadow"
+                href="#demo">
+                Get demo
+            </a>
+        </div>
+    </header>
+    <!-- END: Global Header -->
+    <!-- BEGIN: Main Content -->
+    <main class="w-full mx-auto pb-20">
+        <!-- BEGIN: Hero Card Canvas -->
+        <!-- The master floating canvas matching the reference screenshot outer card -->
+        <div class="relative w-full dot-mesh-bg border-slate-200/80 overflow-hidden py-14 sm:py-20 px-4 sm:px-10 lg:px-16 border-b"
+            data-purpose="hero-viewport-card">
+            <!-- Center Hero Content Area -->
+            <section aria-label="Hero Introduction" class="max-w-3xl mx-auto text-center relative z-20">
+                <!-- 3D Tactile App Icon Badge -->
+                <div class="inline-flex justify-center mb-8" data-purpose="floating-tactile-badge">
+                    <div
+                        class="w-20 h-20 rounded-2xl glossy-icon border border-white/80 shadow-badge-3d flex items-center justify-center p-4 transform hover:scale-105 transition-transform duration-300">
+                        <div class="grid grid-cols-2 gap-2.5 w-full h-full p-0.5">
+                            <span class="rounded-full bg-brand-500 shadow-inner"></span>
+                            <span class="rounded-full bg-slate-900 shadow-sm"></span>
+                            <span class="rounded-full bg-slate-900 shadow-sm"></span>
+                            <span class="rounded-full bg-slate-900 shadow-sm"></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Headline -->
+                <h1
+                    class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.08] mb-4">
+                    Think, plan, and track
+                    <span class="block text-slate-400 font-semibold tracking-tight mt-1">all in one place</span>
+                </h1>
+                <!-- Subheading -->
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto font-normal leading-relaxed mt-4 mb-8">
+                    Efficiently identify live market skill gaps, benchmark role demand, and accelerate your engineering
+                    trajectory with AI.
+                </p>
+                <!-- Main CTA Button -->
+                <div class="flex items-center justify-center">
+                    <a class="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-base font-semibold text-white bg-brand-500 hover:bg-brand-600 shadow-lg shadow-brand-500/30 hover:shadow-brand-500/40 transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-brand-500/20"
+                        data-purpose="primary-hero-cta" href="#get-started">
+                        Get free demo
+                    </a>
+                </div>
+            </section>
+            <!-- BEGIN: Hero Floating Tactile Cards (Surrounding Cards) -->
+            <div aria-hidden="true" class="w-full relative mt-12 lg:mt-0 lg:min-h-[480px] pointer-events-none">
+                <!-- Top Left: Handwritten Sticky Note + Blue Checkmark Tile -->
+                <div class="relative lg:absolute lg:-top-[340px] lg:left-2 flex flex-col items-start gap-4 pointer-events-auto"
+                    data-purpose="tactile-sticky-note-group">
+                    <!-- Sticky Note -->
+                    <div
+                        class="skew-sticky w-56 sm:w-64 p-5 rounded-md bg-[#FFF78A] shadow-sticky border border-amber-200/60 relative">
+                        <!-- Pin element -->
+                        <div
+                            class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-red-600 shadow-sm border border-red-700/80 flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-300"></span>
+                        </div>
+                        <p class="font-handwriting text-2xl text-slate-900 leading-snug mt-2 pt-1">
+                            Take notes to keep track of crucial skill details, and benchmark roles with ease.
+                        </p>
+                    </div>
+                    <!-- Tactile Checkmark Tile -->
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-white border border-slate-100 shadow-tactile flex items-center justify-center ml-8 -mt-6 transform -rotate-3 hover:scale-105 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center shadow-sm">
+                            <svg class="w-6 h-6 text-white stroke-[2.5]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Right: Tactile Stopwatch & Reminders Widget -->
+                <div class="relative lg:absolute lg:-top-[360px] lg:right-4 flex flex-col items-end gap-3 pointer-events-auto"
+                    data-purpose="tactile-reminder-group">
+                    <!-- Floating 3D Stopwatch Badge -->
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-white border border-slate-100/80 shadow-tactile flex items-center justify-center relative -mr-2 mb-[-18px] z-20">
+                        <div
+                            class="w-14 h-14 rounded-full border-2 border-slate-800 relative flex items-center justify-center">
+                            <!-- Stopwatch top crown -->
+                            <span class="absolute -top-2 w-3.5 h-1 bg-slate-800 rounded-sm"></span>
+                            <!-- Clock hands -->
+                            <div class="w-4 h-0.5 bg-slate-800 absolute right-1/2 origin-right -rotate-45 rounded">
+                            </div>
+                            <div class="w-5 h-0.5 bg-red-500 absolute right-1/2 origin-right rotate-90 rounded"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-slate-900 z-10"></div>
+                        </div>
+                    </div>
+                    <!-- Reminders Card -->
+                    <div
+                        class="w-64 sm:w-72 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-tactile border border-slate-100 skew-card-right">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                            <span class="text-xs font-semibold text-slate-800">Reminders</span>
+                            <span class="text-[11px] font-medium text-slate-400">Market Sync</span>
+                        </div>
+                        <div class="mt-3">
+                            <div class="text-xs font-semibold text-slate-900">Today's Calibration</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Staff LLM Architect Review</div>
+                            <div
+                                class="mt-3 inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md text-[11px] font-medium">
+                                <svg class="w-3.5 h-3.5 text-brand-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                                13:00 - 13:45
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Left: Skill Tasks Progress Widget -->
+                <div class="relative lg:absolute lg:-bottom-6 lg:left-4 pointer-events-auto mt-6 lg:mt-0"
+                    data-purpose="tactile-tasks-progress-card">
+                    <div
+                        class="w-full sm:w-80 bg-white rounded-2xl p-5 shadow-tactile border border-slate-100 transform -rotate-1 hover:rotate-0 transition-transform">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-bold text-slate-900">Today's Skill Gaps</span>
+                            <span class="text-xs text-brand-600 font-semibold cursor-pointer">View all</span>
+                        </div>
+                        <!-- Task Item 1 -->
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between text-xs font-semibold text-slate-800 mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="w-4 h-4 rounded bg-red-100 text-red-600 flex items-center justify-center text-[10px] font-bold">8</span>
+                                    <span class="">vLLM Inference Pipeline</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <div class="flex -space-x-1.5">
+                                        <span
+                                            class="w-5 h-5 rounded-full bg-indigo-500 text-[9px] text-white flex items-center justify-center font-bold">JD</span>
+                                        <span
+                                            class="w-5 h-5 rounded-full bg-emerald-500 text-[9px] text-white flex items-center justify-center font-bold">AI</span>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium ml-1">60%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                <div class="bg-cyan-500 h-1.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <!-- Task Item 2 -->
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-semibold text-slate-800 mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="w-4 h-4 rounded bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold">3</span>
+                                    <span class="">Distributed Ray Cluster</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <div class="flex -space-x-1.5">
+                                        <span
+                                            class="w-5 h-5 rounded-full bg-blue-500 text-[9px] text-white flex items-center justify-center font-bold">RK</span>
+                                    </div>
+                                    <span class="text-xs text-slate-500 font-medium ml-1">100%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                <div class="bg-cyan-500 h-1.5 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Right: Integrations Card -->
+                <div class="relative lg:absolute lg:-bottom-6 lg:right-6 pointer-events-auto mt-6 lg:mt-0"
+                    data-purpose="tactile-integrations-card">
+                    <div
+                        class="w-full sm:w-80 bg-white rounded-2xl p-5 shadow-tactile border border-slate-100 transform rotate-1 hover:rotate-0 transition-transform">
+                        <div class="text-sm font-bold text-slate-900 mb-3">100+ Integrations</div>
+                        <div class="flex items-center gap-3">
+                            <!-- Gmail-style tile -->
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 shadow-sm flex items-center justify-center p-2.5 hover:scale-105 transition-transform">
+                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24">
+                                    <path d="M2 6l10 7 10-7v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" stroke="#EA4335"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                    <path d="M22 6L12 13 2 6" stroke="#4285F4" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                            </div>
+                            <!-- Slack-style tile -->
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 shadow-sm flex items-center justify-center p-2.5 hover:scale-105 transition-transform">
+                                <div class="grid grid-cols-2 gap-1 w-6 h-6">
+                                    <span class="bg-[#E01E5A] rounded-sm"></span>
+                                    <span class="bg-[#36C5F0] rounded-sm"></span>
+                                    <span class="bg-[#2EB67D] rounded-sm"></span>
+                                    <span class="bg-[#ECB22E] rounded-sm"></span>
+                                </div>
+                            </div>
+                            <!-- Calendar-style tile -->
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-white border border-slate-200/80 shadow-md flex flex-col items-center justify-center hover:scale-105 transition-transform">
+                                <div class="w-full bg-blue-600 h-3 rounded-t-xl"></div>
+                                <div class="flex-1 flex items-center justify-center font-bold text-slate-800 text-base">
+                                    31
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Hero Floating Tactile Cards -->
+        </div>
+        <!-- END: Hero Card Canvas -->
+        <!-- BEGIN: Value Proposition Cards -->
+        <section aria-label="Core Capabilities" class="mt-20 lg:mt-28 max-w-7xl mx-auto px-6" id="features">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span
+                    class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3.5 py-1.5 rounded-full border border-brand-100">
+                    Intelligent Career Planning
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3">
+                    Understand the Market.<br class="hidden sm:inline"> Before You Enter It.
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Stop guessing role prerequisites. CareerIQ processes 450,000+ active engineering requisitions to
+                    distill your precise next step.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <article
+                    class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-tactile hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                    data-purpose="feature-card">
+                    <div>
+                        <div
+                            class="w-12 h-12 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-6 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Real-Time Skill Velocity</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Detect when framework demand shifts. Isolate trending competencies across Tier-1 AI labs and
+                            high-growth engineering teams.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-brand-600">
+                        Explore live index <span class="ml-1">→</span>
+                    </div>
+                </article>
+                <!-- Feature 2 -->
+                <article
+                    class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-tactile hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                    data-purpose="feature-card">
+                    <div>
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Hiring Calibration</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Never get surprised by interview questions. Compare your verified Github repositories and
+                            architecture depth to actual offer bands.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-emerald-600">
+                        View compensation models <span class="ml-1">→</span>
+                    </div>
+                </article>
+                <!-- Feature 3 -->
+                <article
+                    class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-tactile hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                    data-purpose="feature-card">
+                    <div>
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Explainable AI Matching</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            No black-box rejections. CareerIQ provides point-by-point semantic evidence showing why you
+                            are or are not a 95% fit for a Staff role.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-purple-600">
+                        Audit diagnostic metrics <span class="ml-1">→</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- END: Value Proposition Cards -->
+        <!-- BEGIN: Workflow Sequence Section -->
+        <section aria-label="How CareerIQ Works" class="mt-24 sm:mt-32 px-6" id="solutions">
+            <div class="max-w-7xl mx-auto bg-white rounded-3xl p-8 sm:p-14 border border-slate-200/80 shadow-tactile">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-widest">Autonomous Career
+                            System</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">From profile audit to offer
+                            in 4 steps</h2>
+                    </div>
+                    <a class="inline-flex items-center text-sm font-bold text-brand-600 hover:text-brand-700"
+                        href="#demo">
+                        Schedule a personalized walkthrough <span class="ml-1.5">→</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Step 01 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold text-slate-400">01</span>
+                            <h4 class="font-bold text-slate-900 text-base mt-2 mb-1.5">Ingest Profile</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Connect GitHub, CV, and project artifacts
+                                for deep code analysis.</p>
+                        </div>
+                        <div
+                            class="mt-5 w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 font-semibold text-xs">
+                            ✓
+                        </div>
+                    </div>
+                    <!-- Step 02 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold text-brand-500">02</span>
+                            <h4 class="font-bold text-slate-900 text-base mt-2 mb-1.5">Calibrate Demand</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Cross-reference live reqs across top
+                                companies and high-growth startups.</p>
+                        </div>
+                        <div
+                            class="mt-5 w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-brand-600 font-semibold text-xs">
+                            ⟳
+                        </div>
+                    </div>
+                    <!-- Step 03 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold text-slate-400">03</span>
+                            <h4 class="font-bold text-slate-900 text-base mt-2 mb-1.5">Isolate Gaps</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Pinpoint missing architectural
+                                competencies and targeted micro-projects.</p>
+                        </div>
+                        <div
+                            class="mt-5 w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-amber-600 font-semibold text-xs">
+                            !
+                        </div>
+                    </div>
+                    <!-- Step 04 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold text-slate-400">04</span>
+                            <h4 class="font-bold text-slate-900 text-base mt-2 mb-1.5">Direct Referrals</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Get placed directly in front of
+                                engineering managers when 90%+ calibrated.</p>
+                        </div>
+                        <div
+                            class="mt-5 w-8 h-8 rounded-lg bg-brand-500 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                            ★
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Workflow Sequence Section -->
+        <!-- BEGIN: Final Call to Action -->
+        <section aria-label="Call to Action" class="mt-20 lg:mt-28 max-w-7xl mx-auto px-6">
+            <div
+                class="rounded-3xl bg-slate-950 text-white p-8 sm:p-14 text-center relative overflow-hidden shadow-2xl">
+                <!-- Subtle background glow -->
+                <div
+                    class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-500/20 blur-[100px] rounded-full pointer-events-none">
+                </div>
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-white">
+                        Ready to benchmark your true market leverage?
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+                        Join 35,000+ engineers using CareerIQ to decode hiring expectations and land top-tier technical
+                        roles.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <a class="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold text-white bg-brand-500 hover:bg-brand-600 shadow-lg shadow-brand-500/25 transition-all"
+                            href="#get-started">
+                            Start Free Assessment
+                        </a>
+                        <a class="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 transition-all"
+                            href="#contact-sales">
+                            Talk with an Advisor
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Final Call to Action -->
+    </main>
+    <!-- END: Main Content -->
+    <!-- BEGIN: Global Footer -->
+    <footer class="w-full border-t border-slate-200/80 bg-[#FAFBFD] relative overflow-hidden">
+        <!-- Subtle ambient top gradient & dot background integration -->
+        <div class="absolute inset-0 dot-mesh-bg opacity-70 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 pt-16 pb-12 relative z-10">
+            <!-- Top Highlight Card: Market Pulse Digest Callout -->
+            <div
+                class="mb-14 rounded-2xl bg-white border border-slate-200/80 shadow-tactile p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="max-w-xl text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-[11px] font-bold text-brand-600 uppercase tracking-wider mb-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-ping"></span>
+                        <span class="">Live Market Index v2.4</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                        Stay ahead of algorithmic hiring benchmarks
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                        Get curated, bi-weekly shifts in Tier-1 AI infrastructure comp bands, interview bars, and tech
+                        stack demand.
+                    </p>
+                </div>
+                <form class="w-full lg:w-auto flex flex-col sm:flex-row items-center gap-2.5" onsubmit="return false;">
+                    <div class="relative w-full sm:w-80">
+                        <input
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/90 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
+                            placeholder="engineer@domain.com" type="email">
+                    </div>
+                    <button
+                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm shadow-md shadow-brand-500/25 hover:shadow-brand-500/40 transform hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
+                        type="submit">
+                        Subscribe to Index
+                    </button>
+                </form>
+            </div>
+
+            <!-- Main Navigation & Brand Grid -->
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-8 pb-12 border-b border-slate-200/70">
+                <!-- Brand Column (spans 2 cols on desktop) -->
+                <div class="lg:col-span-2 flex flex-col items-start pr-0 lg:pr-6">
+                    <a aria-label="CareerIQ Homepage" class="flex items-center gap-2.5 group mb-4" href="#">
+                        <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center shadow-md p-1.5 transition-transform duration-200 group-hover:scale-105"
+                            data-purpose="logo-symbol">
+                            <div class="grid grid-cols-2 gap-1 w-full h-full">
+                                <div class="rounded-sm bg-brand-500"></div>
+                                <div class="rounded-sm bg-white"></div>
+                                <div class="rounded-sm bg-white"></div>
+                                <div class="rounded-sm bg-slate-400"></div>
+                            </div>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight text-slate-900">Career<span
+                                class="text-brand-600">IQ</span></span>
+                    </a>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">Algorithmic Career
+                        Intelligence</p>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-5 max-w-sm">
+                        Empowering machine learning engineers and tech leaders with algorithmic skill benchmarking,
+                        demand calibration, and explainable career transitions.
+                    </p>
+                    <!-- Operational Status Indicator Pill -->
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-sm text-xs font-medium text-slate-700 mb-5">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-800">Operational</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-[11px] text-slate-500">99.98% Uptime</span>
+                    </div>
+                    <!-- Social & Community Chips -->
+                    <div class="flex items-center gap-2.5 text-slate-500">
+                        <a class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center hover:text-brand-600 hover:border-brand-500/40 hover:shadow-sm transition-all duration-200 text-xs font-bold"
+                            href="#" title="GitHub">
+                            GH
+                        </a>
+                        <a class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center hover:text-brand-600 hover:border-brand-500/40 hover:shadow-sm transition-all duration-200 text-xs font-bold"
+                            href="#" title="X / Twitter">
+                            𝕏
+                        </a>
+                        <a class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center hover:text-brand-600 hover:border-brand-500/40 hover:shadow-sm transition-all duration-200 text-xs font-bold"
+                            href="#" title="Discord Community">
+                            DC
+                        </a>
+                        <a class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center hover:text-brand-600 hover:border-brand-500/40 hover:shadow-sm transition-all duration-200 text-xs font-bold"
+                            href="#" title="LinkedIn">
+                            IN
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 1: Platform -->
+                <div class="flex flex-col gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-900">Platform</span>
+                    <ul class="space-y-2.5 text-xs text-slate-600 font-medium">
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#features">Skill
+                                Diagnostics</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">Market
+                                Benchmarking</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#solutions">Role
+                                Taxonomy</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#features">Resume
+                                Calibration</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#demo">Enterprise
+                                Intelligence</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#pricing">API
+                                Integration</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Market Pulse -->
+                <div class="flex flex-col gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-900">Market Pulse</span>
+                    <ul class="space-y-2.5 text-xs text-slate-600 font-medium">
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">Live Skill
+                                Velocity</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">Hiring Bars
+                                2026</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">AI Systems
+                                Compensation</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">LLM Infrastructure
+                                Trends</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">Staff+
+                                Architecture Index</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Developers & Research -->
+                <div class="flex flex-col gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-900">Developers</span>
+                    <ul class="space-y-2.5 text-xs text-slate-600 font-medium">
+                        <li class=""><a class="hover:text-brand-600 transition-colors"
+                                href="#solutions">Architecture</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#solutions">Open
+                                Methodology</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#features">Benchmark
+                                Protocol</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#demo">Documentation</a>
+                        </li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#market">Research
+                                Papers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Company & Trust -->
+                <div class="flex flex-col gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-900">Company &amp; Trust</span>
+                    <ul class="space-y-2.5 text-xs text-slate-600 font-medium">
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#features">About
+                                CareerIQ</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#demo">Release Notes</a>
+                        </li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#security">Security &amp;
+                                Compliance</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#privacy">Privacy
+                                Commitment</a></li>
+                        <li class=""><a class="hover:text-brand-600 transition-colors" href="#terms">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar: Metadata, Credits & Legal Links -->
+            <div class="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+                    <span class="text-slate-700 font-semibold">© 2026 CareerIQ Technologies Inc. All rights
+                        reserved.</span>
+                    <span class="hidden sm:inline text-slate-300">•</span>
+                    <span class="text-slate-500">Precision-engineered for modern technical talent.</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-slate-600 font-medium">
+                    <a class="hover:text-brand-600 transition-colors" href="#privacy">Privacy</a>
+                    <a class="hover:text-brand-600 transition-colors" href="#terms">Terms</a>
+                    <a class="hover:text-brand-600 transition-colors" href="#security">Security</a>
+                    <a class="hover:text-brand-600 transition-colors" href="#cookies">Cookies</a>
+                    <a class="hover:text-brand-600 transition-colors" href="#status">Status</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Global Footer -->
+
+
+</body>
+
+</html>
